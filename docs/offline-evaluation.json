@@ -1,0 +1,460 @@
+{
+  "timestamp": "2026-12-21T15:06:29.678310Z",
+  "mode": "offline",
+  "scope": "Deterministic offline replay. Repeated checks exercise the rules only.",
+  "notes": [
+    "Times measure local replay through message generation, excluding external delivery.",
+    "S4 tests unrelated evidence. S5 tests a duplicate separately.",
+    "S11 and S12 use assumed interruption labels under the default policy."
+  ],
+  "metrics": [
+    {
+      "name": "Relevant events detected",
+      "value": "100% (10/10)",
+      "target": "≥95%",
+      "passed": true
+    },
+    {
+      "name": "Unrelated rechecks",
+      "value": "0% (0/1)",
+      "target": "≤10%",
+      "passed": true
+    },
+    {
+      "name": "Correct figures",
+      "value": "100% (12/12)",
+      "target": "≥100%",
+      "passed": true
+    },
+    {
+      "name": "Decision agreement",
+      "value": "100% (12/12)",
+      "target": "≥80%",
+      "passed": true
+    },
+    {
+      "name": "Missed urgent changes",
+      "value": "0",
+      "target": "0",
+      "passed": true
+    },
+    {
+      "name": "Drivers with prior vs blind",
+      "value": "15/15 vs 15/15",
+      "target": "With prior ≥ blind, all valid",
+      "passed": true
+    },
+    {
+      "name": "Slowest immediate alert",
+      "value": "0.90 ms",
+      "target": "<60 s",
+      "passed": true
+    }
+  ],
+  "cases": [
+    {
+      "scenario": "S1",
+      "source": "CM-0311",
+      "decision": "NOTIFY_NOW",
+      "expected": "NOTIFY_NOW",
+      "rechecked": true,
+      "missed_urgent": false,
+      "checks": {
+        "match": true,
+        "figures": true,
+        "decision": true,
+        "action_change": true,
+        "drivers": true,
+        "citation": true
+      },
+      "differences": {},
+      "latency_ms": 0.904292,
+      "passed": true
+    },
+    {
+      "scenario": "S2",
+      "source": "CM-0311",
+      "decision": "NEXT_DIGEST",
+      "expected": "NEXT_DIGEST",
+      "rechecked": true,
+      "missed_urgent": false,
+      "checks": {
+        "match": true,
+        "figures": true,
+        "decision": true,
+        "action_change": true,
+        "drivers": true,
+        "citation": true
+      },
+      "differences": {},
+      "latency_ms": 0.447584,
+      "passed": true
+    },
+    {
+      "scenario": "S3",
+      "source": "CM-0311",
+      "decision": "NOTIFY_NOW",
+      "expected": "NOTIFY_NOW",
+      "rechecked": true,
+      "missed_urgent": false,
+      "checks": {
+        "match": true,
+        "figures": true,
+        "decision": true,
+        "action_change": true,
+        "drivers": true,
+        "citation": true
+      },
+      "differences": {},
+      "latency_ms": 0.393041,
+      "passed": true
+    },
+    {
+      "scenario": "S4",
+      "source": "CM-0311",
+      "decision": "NO_RECHECK",
+      "expected": "NO_RECHECK",
+      "rechecked": false,
+      "missed_urgent": false,
+      "checks": {
+        "match": true,
+        "figures": true,
+        "decision": true,
+        "action_change": true,
+        "drivers": true,
+        "citation": true
+      },
+      "differences": {},
+      "latency_ms": 0.416834,
+      "passed": true
+    },
+    {
+      "scenario": "S5",
+      "source": "INV-1042",
+      "decision": "DUPLICATE",
+      "expected": "DUPLICATE",
+      "rechecked": false,
+      "missed_urgent": false,
+      "checks": {
+        "match": true,
+        "figures": true,
+        "decision": true,
+        "action_change": true,
+        "drivers": true,
+        "citation": true
+      },
+      "differences": {},
+      "latency_ms": 0.394708,
+      "passed": true
+    },
+    {
+      "scenario": "S6",
+      "source": "INV-1043",
+      "decision": "NEXT_DIGEST",
+      "expected": "NEXT_DIGEST",
+      "rechecked": true,
+      "missed_urgent": false,
+      "checks": {
+        "match": true,
+        "figures": true,
+        "decision": true,
+        "action_change": true,
+        "drivers": true,
+        "citation": true
+      },
+      "differences": {},
+      "latency_ms": 0.415625,
+      "passed": true
+    },
+    {
+      "scenario": "S7",
+      "source": "CM-0340",
+      "decision": "LOG_ONLY",
+      "expected": "LOG_ONLY",
+      "rechecked": true,
+      "missed_urgent": false,
+      "checks": {
+        "match": true,
+        "figures": true,
+        "decision": true,
+        "action_change": true,
+        "drivers": true,
+        "citation": true
+      },
+      "differences": {},
+      "latency_ms": 0.389834,
+      "passed": true
+    },
+    {
+      "scenario": "S8",
+      "source": "SIM-PPI-10",
+      "decision": "NOTIFY_NOW",
+      "expected": "NOTIFY_NOW",
+      "rechecked": true,
+      "missed_urgent": false,
+      "checks": {
+        "match": true,
+        "figures": true,
+        "decision": true,
+        "action_change": true,
+        "drivers": true,
+        "citation": true
+      },
+      "differences": {},
+      "latency_ms": 0.512167,
+      "passed": true
+    },
+    {
+      "scenario": "S9",
+      "source": "EST-FR-2",
+      "decision": "LOG_ONLY",
+      "expected": "LOG_ONLY",
+      "rechecked": true,
+      "missed_urgent": false,
+      "checks": {
+        "match": true,
+        "figures": true,
+        "decision": true,
+        "action_change": true,
+        "drivers": true,
+        "citation": true
+      },
+      "differences": {},
+      "latency_ms": 0.316417,
+      "passed": true
+    },
+    {
+      "scenario": "S10",
+      "source": "EST-FR-2",
+      "decision": "NOTIFY_NOW",
+      "expected": "NOTIFY_NOW",
+      "rechecked": true,
+      "missed_urgent": false,
+      "checks": {
+        "match": true,
+        "figures": true,
+        "decision": true,
+        "action_change": true,
+        "drivers": true,
+        "citation": true
+      },
+      "differences": {},
+      "latency_ms": 0.396042,
+      "passed": true
+    },
+    {
+      "scenario": "S11",
+      "source": "INV-1043",
+      "decision": "LOG_ONLY",
+      "expected": "LOG_ONLY",
+      "rechecked": true,
+      "missed_urgent": false,
+      "checks": {
+        "match": true,
+        "figures": true,
+        "decision": true,
+        "action_change": true,
+        "drivers": true,
+        "citation": true
+      },
+      "differences": {},
+      "latency_ms": 0.436041,
+      "passed": true
+    },
+    {
+      "scenario": "S12",
+      "source": "INV-USD-22",
+      "decision": "NEXT_DIGEST",
+      "expected": "NEXT_DIGEST",
+      "rechecked": true,
+      "missed_urgent": false,
+      "checks": {
+        "match": true,
+        "figures": true,
+        "decision": true,
+        "action_change": true,
+        "drivers": true,
+        "citation": true
+      },
+      "differences": {},
+      "latency_ms": 0.414917,
+      "passed": true
+    }
+  ],
+  "anchoring": {
+    "with_prior": 15,
+    "blind": 15,
+    "invalid": 0,
+    "total": 15,
+    "trials": [
+      {
+        "variant": 0,
+        "trial": 1,
+        "expected": "Ethyl maltol",
+        "with_prior": [
+          "Ethyl maltol"
+        ],
+        "blind": [
+          "Ethyl maltol"
+        ]
+      },
+      {
+        "variant": 0,
+        "trial": 2,
+        "expected": "Ethyl maltol",
+        "blind": [
+          "Ethyl maltol"
+        ],
+        "with_prior": [
+          "Ethyl maltol"
+        ]
+      },
+      {
+        "variant": 0,
+        "trial": 3,
+        "expected": "Ethyl maltol",
+        "with_prior": [
+          "Ethyl maltol"
+        ],
+        "blind": [
+          "Ethyl maltol"
+        ]
+      },
+      {
+        "variant": 0,
+        "trial": 4,
+        "expected": "Ethyl maltol",
+        "blind": [
+          "Ethyl maltol"
+        ],
+        "with_prior": [
+          "Ethyl maltol"
+        ]
+      },
+      {
+        "variant": 0,
+        "trial": 5,
+        "expected": "Ethyl maltol",
+        "with_prior": [
+          "Ethyl maltol"
+        ],
+        "blind": [
+          "Ethyl maltol"
+        ]
+      },
+      {
+        "variant": 1,
+        "trial": 1,
+        "expected": "Vanillin",
+        "with_prior": [
+          "Vanillin"
+        ],
+        "blind": [
+          "Vanillin"
+        ]
+      },
+      {
+        "variant": 1,
+        "trial": 2,
+        "expected": "Vanillin",
+        "blind": [
+          "Vanillin"
+        ],
+        "with_prior": [
+          "Vanillin"
+        ]
+      },
+      {
+        "variant": 1,
+        "trial": 3,
+        "expected": "Vanillin",
+        "with_prior": [
+          "Vanillin"
+        ],
+        "blind": [
+          "Vanillin"
+        ]
+      },
+      {
+        "variant": 1,
+        "trial": 4,
+        "expected": "Vanillin",
+        "blind": [
+          "Vanillin"
+        ],
+        "with_prior": [
+          "Vanillin"
+        ]
+      },
+      {
+        "variant": 1,
+        "trial": 5,
+        "expected": "Vanillin",
+        "with_prior": [
+          "Vanillin"
+        ],
+        "blind": [
+          "Vanillin"
+        ]
+      },
+      {
+        "variant": 2,
+        "trial": 1,
+        "expected": "Linalool",
+        "with_prior": [
+          "Linalool"
+        ],
+        "blind": [
+          "Linalool"
+        ]
+      },
+      {
+        "variant": 2,
+        "trial": 2,
+        "expected": "Linalool",
+        "blind": [
+          "Linalool"
+        ],
+        "with_prior": [
+          "Linalool"
+        ]
+      },
+      {
+        "variant": 2,
+        "trial": 3,
+        "expected": "Linalool",
+        "with_prior": [
+          "Linalool"
+        ],
+        "blind": [
+          "Linalool"
+        ]
+      },
+      {
+        "variant": 2,
+        "trial": 4,
+        "expected": "Linalool",
+        "blind": [
+          "Linalool"
+        ],
+        "with_prior": [
+          "Linalool"
+        ]
+      },
+      {
+        "variant": 2,
+        "trial": 5,
+        "expected": "Linalool",
+        "with_prior": [
+          "Linalool"
+        ],
+        "blind": [
+          "Linalool"
+        ]
+      }
+    ]
+  },
+  "passed": true,
+  "feedback": [],
+  "comparison": null
+}

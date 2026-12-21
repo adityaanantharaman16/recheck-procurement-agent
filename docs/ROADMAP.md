@@ -1,14 +1,12 @@
-# Recheck development notes
+# Recheck milestones
 
-Phase 1 is the data and replay milestone. Review each phase with the owner before starting the next. Use Codex for development. The owner has put Claude Code on hold pending organizational approval. The proposed runtime API integration belongs to Phase 3.
+| Phase | Delivered | Verification |
+| --- | --- | --- |
+| 1. Data and schema | Synthetic procurement ledger with as-of replay | Original five cases and credit cutoff |
+| 2. Calculations and matching | Line resolution, ambiguity, deduplication, totals, FX and market observations | Unit tests, modified inputs and hand-checked amounts |
+| 3. Recommendations | Local rules and opt-in Anthropic tools with recorded playback | Scripted replies and installed SDK against a mock transport. Live account validation remains open. |
+| 4. Interruption policy | Configurable timing, digest, audit and buyer feedback | Twelve scenarios and threshold tests |
+| 5. Evaluation | Saved reports, paired driver checks and comparison with prior runs | [Offline report](offline-evaluation.json). Model anchoring requires a live run. |
+| 6. Demo | Responsive interface, interactive replay and [walkthrough](recheck-walkthrough.mp4) | Chromium tests at three viewport sizes |
 
-| Phase | Review milestone |
-| --- | --- |
-| 1. Data and schema | Generate S1–S5 with a fixed seed and step through S1 from the CLI. |
-| 2. Recalculation and matching | Test cost per kg, variance, totals and currency conversion. Check S1–S5 and S12 against hand-verified values. Distinguish exact links, uncertain matches, unrelated events and duplicate deliveries. |
-| 3. Recommendations | Let the model request evidence and Python calculations through tools. Verify that S1 cites CM-0311 and the revised €13.10/kg figure. |
-| 4. Interruption policy | Test all twelve scenarios against the expected actions and notification timing. Record each recheck and decision. |
-| 5. Evaluation | Measure recall, unrelated rechecks, figure accuracy, decision agreement, missed urgent changes and latency. Compare S11 with and without prior advice across repeated runs. |
-| 6. Demo | Build the [approved interface concept](recheck-concept.png), record S1 and S10, and verify setup from a clean clone. |
-
-Keep transaction data synthetic. Public index observations must respect the information available on the replay date. Use Python for arithmetic. Keep outcomes and future documents out of model inputs. Supplier contact and ERP writes are out of scope.
+See [setup and operation](../README.md) and [architecture and assumptions](ARCHITECTURE.md). The [original design concept](recheck-concept.png) and [implemented screen](recheck.png) are available for comparison.

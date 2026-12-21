@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf7f2">
+  <title>Recheck · Procurement replay</title>
+  <link rel="preload" href="serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap masthead">
+      <a class="brand" href="./" aria-label="Recheck home">
+        <svg viewBox="0 0 54 46" width="54" height="46" fill="none" aria-hidden="true">
+          <path fill="#ad4628" d="m1 33 26-20 26 10-26 22z"/>
+          <path fill="#c05f3b" stroke="var(--paper)" stroke-width="2.4" d="M0 21 27 0l27 11-27 22Z"/>
+          <path d="m18 16 6 6 12-12" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/>
+        </svg>
+        Recheck
+      </a>
+      <nav aria-label="Workspace">
+        <a href="?view=replay" data-view="replay" aria-current="page">Replay</a>
+        <a href="?view=audit" data-view="audit">Audit log</a>
+        <a href="?view=evaluations" data-view="evaluations">Evaluations</a>
+      </nav>
+      <button class="mode quiet" id="mode" aria-haspopup="dialog">
+        <span data-icon="database"></span>
+        <span>Synthetic data<small id="engine">Connecting…</small></span>
+      </button>
+    </div>
+  </header>
+  <section class="toolbar" aria-label="Scenario and replay controls" hidden>
+    <div class="wrap tools">
+      <label class="scenario">
+        <span class="sr">Scenario</span>
+        <select id="scenario"></select>
+        <span data-icon="down"></span>
+      </label>
+      <div class="transport" role="group" aria-label="Timeline">
+        <button class="quiet" id="prev" aria-label="Previous event" title="Previous event (←)" disabled>
+          <span data-icon="prev"></span>
+        </button>
+        <button class="quiet" id="play" aria-label="Play replay" title="Play replay (Space)">
+          <span data-icon="play"></span>
+        </button>
+        <button class="quiet" id="next" aria-label="Next event" title="Next event (→)" disabled>
+          <span data-icon="next"></span>
+        </button>
+        <input id="step" type="range" min="1" max="1" value="1" aria-label="Replay event">
+        <span id="position"></span>
+      </div>
+      <div class="instant" title="Simulated time in UTC">
+        <span data-icon="clock"></span>
+        <time id="clock"></time><small>UTC</small>
+      </div>
+      <button id="restart" class="outline" title="Go to the first event">
+        <span data-icon="restart"></span>
+        <span>Restart<span class="long"> replay</span></span>
+      </button>
+    </div>
+  </section>
+  <main class="wrap" id="main" tabindex="-1" aria-busy="true">
+    <p class="notice" role="status">Loading the replay…</p>
+  </main>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <form method="dialog">
+      <button class="close quiet" aria-label="Close" autofocus><span data-icon="close"></span></button>
+    </form>
+    <div id="detail-content"></div>
+  </dialog>
+  <div class="sr" role="status" aria-live="polite" id="announce"></div>
+  <noscript>Enable JavaScript to step through the procurement records.</noscript>
+</body>
+</html>

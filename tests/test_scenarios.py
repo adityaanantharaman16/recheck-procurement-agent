@@ -33,9 +33,13 @@ def test_seed_is_repeatable_and_local():
     assert original == list(generate(SEED))
     assert getstate() == state
     names = [row["name"] for table, row in original if table == "suppliers"]
-    assert len(names) == len(set(names)) == len(EXPECTED_OUTCOMES)
+    assert len(names) == len(set(names)) == 10
     assert names != [row["name"] for table, row in generate(SEED + 1) if table == "suppliers"]
-    assert SCENARIOS.keys() == EXPECTED_OUTCOMES.keys() == {r["scenario_id"] for _, r in original}
+    assert (
+        SCENARIOS.keys()
+        == {f"S{i}" for i in range(1, 13)}
+        == {r["scenario_id"] for _, r in original}
+    )
 
 
 def test_each_event_references_existing_records_in_its_own_scenario():

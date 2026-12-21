@@ -53,7 +53,7 @@ def test_event_and_original_advice_audit_is_exact(ledger):
             for r in rows
         }
         assert source == audit
-    assert ledger.execute("SELECT count(*) FROM audit_log").fetchone()[0] == 35
+    assert ledger.execute("SELECT count(*) FROM audit_log").fetchone()[0] == 81
     assert ledger.execute("SELECT count(*) FROM notifications").fetchone()[0] == 0
 
 

@@ -1,0 +1,7 @@
+# Weekly digest in UTC. Changes at the dispatch time go to the following digest.
+digest_day: Monday
+digest_time: "08:00"
+
+# Either threshold is inclusive. Money is stored in euro cents.
+min_change_pct: 2
+min_change_cents: 100000

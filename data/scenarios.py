@@ -1,17 +1,29 @@
-"""Synthetic source records and delivery events for the first five replays."""
+"""Synthetic source records and delivery events for the replay library."""
 
 from collections.abc import Iterator
 from datetime import UTC, date, datetime
 from random import Random
 from typing import Any
 
+from data import extra
+
 SEED = 20261201
-SCENARIOS = {
+_VANILLIN = {
     "S1": "Vanillin · Friday supplier call",
     "S2": "Vanillin · Wednesday supplier call",
     "S3": "Vanillin · Supplier adjustment",
     "S4": "Vanillin · Two-material order",
     "S5": "Vanillin · Invoice intake",
+}
+SCENARIOS = {
+    **_VANILLIN,
+    "S6": "Vanillin · Order average",
+    "S7": "Vanillin · Freight adjustment",
+    "S8": "Vanillin · Simulated price index",
+    "S9": "Citrus blend · Regional forecasts",
+    "S10": "Citrus blend · Launch meeting",
+    "S11": "Flavours · Shipment cost drivers",
+    "S12": "Vanillin · USD invoice",
 }
 _SUPPLIERS = (
     "Alderfen Aromatics",
@@ -37,9 +49,20 @@ Row = tuple[str, dict[str, Any]]
 
 def generate(seed: int = SEED) -> Iterator[Row]:
     """Yield independent cases in foreign-key order. Only synthetic names vary."""
-    suppliers = Random(seed).sample(_SUPPLIERS, len(SCENARIOS))
-    for scenario_id, supplier in zip(SCENARIOS, suppliers, strict=True):
+    rng = Random(seed)
+    suppliers = rng.sample(_SUPPLIERS, len(_VANILLIN))
+    for scenario_id, supplier in zip(_VANILLIN, suppliers, strict=True):
         yield from _scenario(scenario_id, supplier)
+    other = [name for name in _SUPPLIERS if name not in suppliers]
+    other.extend(["Islewick Extracts", "Juniperfen Oils"])
+    rng.shuffle(other)
+    yield from extra.average(other[0])
+    yield from extra.freight(other[1])
+    yield from extra.market(other[2])
+    yield from extra.launch("S9", 11110)
+    yield from extra.launch("S10", 12800)
+    yield from extra.drivers(other[3])
+    yield from extra.foreign_exchange(other[4])
 
 
 def _scenario(scenario_id: str, supplier: str) -> Iterator[Row]:
